@@ -1,0 +1,18 @@
+{
+  "blueprint_id": "user-manual-template-bp",
+  "task_summary": "Kullanıcı için projeye ait User Manual oluştur.",
+  "target_files": [
+    { "path": "USER_MANUAL.md", "action": "CREATE" }
+  ],
+  "chrono": [
+    {
+      "step": 1,
+      "target_file": "USER_MANUAL.md",
+      "action": "CREATE",
+      "depends_on": [],
+      "sub_node_origin": null
+    }
+  ],
+  "dependency_graph": null,
+  "estimated_complexity": "LOW"
+}

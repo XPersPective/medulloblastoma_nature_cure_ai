@@ -1,0 +1,22 @@
+{
+  "appTitle": "Medulloblastoma AI Lab",
+  "dashboardTitle": "Dashboard",
+  "activeSimulations": "Active Autonomous Simulations",
+  "recentDiscoveries": "Recent Literature Discoveries",
+  "compoundLibrary": "Natural Compound Library",
+  "aiSettings": "AI Settings",
+  "simulationPanel": "Simulation Panel",
+  "settingsSaved": "Settings saved successfully.",
+  "saveSettings": "Save Settings",
+  "discovery": "Live Discovery",
+  "fetchLatest": "Fetch Latest Literature",
+  "selectSubtype": "Select Subtype Mechanism",
+  "selectCompound": "Select Natural Compound",
+  "researchMode": "Live Research Mode",
+  "runResearch": "Run Real-Time Discovery",
+  "prescription": "Protocol & Risk Assessment",
+  "efficacyScore": "Efficacy",
+  "toxicityScore": "Toxicity",
+  "runSimulation": "Run Simulation",
+  "noCompounds": "No compounds found."
+}

@@ -1,0 +1,38 @@
+{
+  "template_id": "example-hello-world",
+  "version": "1.0.0",
+  "description": "Basit bir Hello World uygulaması. Tek dosyalı, bağımlılıksız, test içeren minimal başlangıç şablonu. Yeni ADDK kullanıcıları için referans örneğidir.",
+  "compatibility": {
+    "min_sdk": "any",
+    "tested_platforms": ["any"]
+  },
+  "parameters": [
+    {
+      "name": "LANGUAGE",
+      "type": "string",
+      "default": "python",
+      "description": "Hedef programlama dili (python, dart, javascript, go vb.)"
+    },
+    {
+      "name": "OUTPUT_MESSAGE",
+      "type": "string",
+      "default": "Hello, World!",
+      "description": "Uygulamanın çıktı mesajı"
+    }
+  ],
+  "lessons_learned": {
+    "critical_errors": [],
+    "warnings": [
+      {
+        "error_id": "LL-001",
+        "scenario": "Python'da shebang satırı eksikliği Unix ortamlarında çalıştırma hatası verebilir",
+        "solution": "Dosya başına #!/usr/bin/env python3 ekleyin"
+      }
+    ]
+  },
+  "metrics_summary": {
+    "total_executions": 0,
+    "success_rate": 0.0,
+    "avg_execution_time_ms": 0
+  }
+}

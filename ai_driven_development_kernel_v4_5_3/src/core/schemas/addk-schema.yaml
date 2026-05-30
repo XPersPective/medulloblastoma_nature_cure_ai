@@ -1,0 +1,371 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "ADDK Schema"
+description: "Formal JSON Schema for all ADDK artifacts"
+
+definitions:
+  manifest:
+    type: object
+    required:
+      - manifest_id
+      - timestamp
+      - raw_input
+      - scope
+    properties:
+      manifest_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        description: "UUID format"
+      
+      timestamp:
+        type: string
+        format: "date-time"
+        description: "ISO8601 timestamp"
+      
+      raw_input:
+        type: string
+        minLength: 10
+        description: "Unprocessed user input"
+      
+      scope:
+        type: object
+        required: ["goals", "constraints", "domains"]
+        properties:
+          goals:
+            type: array
+            items: { type: string }
+            minItems: 1
+          
+          constraints:
+            type: object
+            additionalProperties: true
+          
+          domains:
+            type: array
+            items:
+              type: string
+              enum: ["Auth", "DB", "UI", "API", "Cache", "Queue", "Testing", "Infra", "Shared"]
+      
+      config:
+        type: object
+        properties:
+          bifurcation_limit:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 1
+          
+          max_re_action:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 2
+          
+          max_retry:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 3
+          
+          test_timeout_seconds:
+            type: integer
+            minimum: 30
+            maximum: 3600
+            default: 300
+            
+          escalation_timeout_seconds:
+            type: integer
+            minimum: 60
+            maximum: 86400
+            default: 600
+          
+          default_crisis_action:
+            type: string
+            enum: ["WAIT", "ROLLBACK", "RETRY", "MERGE"]
+            default: "WAIT"
+          
+          environment_variable_whitelist:
+            type: object
+            required: ["allowed", "forbidden_patterns"]
+            properties:
+              allowed:
+                type: array
+                items: { type: string }
+              forbidden_patterns:
+                type: array
+                items: { type: string }
+                description: "Regex patterns (e.g., AWS_*, *_SECRET)"
+
+  directive_artifact:
+    type: object
+    required:
+      - directive_artifact_id
+      - manifest_id
+      - contract_id
+      - target_files
+      - chrono
+    properties:
+      directive_artifact_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      
+      manifest_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        
+      contract_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+
+      target_files:
+        type: array
+        items:
+          type: object
+          required: ["path", "action"]
+          properties:
+            path:
+              type: string
+              pattern: "^[a-zA-Z0-9._/\\\\-]+$"  # Canonical path only
+            action:
+              type: string
+              enum: ["CREATE", "MODIFY", "DELETE"]
+        minItems: 1
+      
+      chrono:
+        type: array
+        items:
+          type: object
+          required: ["step", "file", "description"]
+          properties:
+            step:
+              type: integer
+            file:
+              type: string
+            description:
+              type: string
+        description: "Topologically sorted execution order"
+
+  reverse_sync:
+    type: object
+    required:
+      - reverse_sync_id
+      - execution_id
+      - chrono_step
+      - transaction_state
+    properties:
+      reverse_sync_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        
+      execution_id:
+        type: string
+      
+      chrono_step:
+        type: integer
+      
+      transaction_state:
+        type: string
+        enum: ["PENDING", "ACCEPTED", "REJECTED"]
+      
+      depends_on_previous_sync:
+        oneOf:
+          - type: "null"
+          - type: string
+            pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        description: "MUST NOT create cycles (validated at runtime)"
+      
+      unplanned_packages:
+        type: array
+        items:
+          type: object
+          required: ["name", "version", "reason", "risk_level"]
+          properties:
+            name: { type: string }
+            version: { type: string }
+            reason: { type: string }
+            risk_level:
+              type: string
+              enum: ["LOW", "MEDIUM", "HIGH"]
+
+  blueprint:
+    type: object
+    required:
+      - blueprint_id
+      - dependency_graph
+    properties:
+      blueprint_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      
+      dependency_graph:
+        type: object
+        required: ["nodes", "edges", "shared_contracts"]
+        properties:
+          nodes:
+            type: array
+            items:
+              type: object
+              properties:
+                id: { type: string }
+                status: { type: string, enum: ["PENDING", "IN_PROGRESS", "COMPLETED", "FAILED"] }
+          edges:
+            type: array
+            items:
+              type: object
+              properties:
+                from: { type: string }
+                to: { type: string }
+                type: { type: string }
+          shared_contracts:
+            type: object
+            additionalProperties: true
+
+  contract:
+    type: object
+    required:
+      - contract_id
+      - gates_passed
+      - sealed
+    properties:
+      contract_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      gates_passed:
+        type: array
+        items:
+          type: string
+          enum: ["A", "B", "C", "D"]
+        minItems: 4
+      sealed:
+        type: boolean
+        enum: [true]
+
+  diagnostic_data:
+    type: object
+    required:
+      - diagnostic_id
+      - execution_id
+      - evidence_chain
+      - evidence_quality_score
+    properties:
+      diagnostic_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      execution_id:
+        type: string
+      evidence_chain:
+        type: object
+        required: ["stack_trace_file", "line_number", "expected_vs_actual"]
+        properties:
+          stack_trace_file: { type: ["string", "null"] }
+          line_number: { type: ["integer", "null"] }
+          expected_vs_actual: { type: ["string", "null"] }
+      evidence_quality_score:
+        type: integer
+        minimum: 0
+        maximum: 100
+
+  state_snapshot:
+    type: object
+    required: ["current_state", "branch", "commit_hash", "modified_files"]
+    properties:
+      current_state:
+        type: string
+        enum: ["STATE_1_MANIFEST", "STATE_2_INJECT", "STATE_3_VERIFY", "STATE_4_OUTPUT", "HALT"]
+      branch: { type: string }
+      commit_hash: { type: string }
+      modified_files:
+        type: array
+        items: { type: string }
+      terminal_logs: { type: ["string", "null"] }
+
+  checkpoint:
+    type: object
+    required:
+      - checkpoint_id
+      - timestamp
+      - artifacts_required
+      - latest_commit_hash
+    properties:
+      checkpoint_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      timestamp:
+        type: string
+        format: "date-time"
+      artifacts_required:
+        type: array
+        items: { type: string }
+      latest_commit_hash:
+        type: string
+
+  session_manifest:
+    type: object
+    required:
+      - session_id
+      - start_time
+      - checkpoints
+    properties:
+      session_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      start_time:
+        type: string
+        format: "date-time"
+      checkpoints:
+        type: array
+        items:
+          $ref: "#/definitions/checkpoint"
+
+  escalation_signal:
+    type: object
+    required:
+      - escalation_id
+      - timestamp
+      - reason
+      - state_snapshot
+    properties:
+      escalation_id:
+        type: string
+        pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      timestamp:
+        type: string
+        format: "date-time"
+      reason:
+        type: string
+      state_snapshot:
+        $ref: "#/definitions/state_snapshot"
+
+artifacts:
+  MANIFEST: 
+    $ref: "#/definitions/manifest"
+  DIRECTIVE_ARTIFACT:
+    $ref: "#/definitions/directive_artifact"
+  REVERSE_SYNC:
+    $ref: "#/definitions/reverse_sync"
+  BLUEPRINT:
+    $ref: "#/definitions/blueprint"
+  CONTRACT:
+    $ref: "#/definitions/contract"
+  DIAGNOSTIC_DATA:
+    $ref: "#/definitions/diagnostic_data"
+  ESCALATION_SIGNAL:
+    $ref: "#/definitions/escalation_signal"
+  CHECKPOINT:
+    $ref: "#/definitions/checkpoint"
+  SESSION_MANIFEST:
+    $ref: "#/definitions/session_manifest"
+  STATE_SNAPSHOT:
+    $ref: "#/definitions/state_snapshot"
+
+validation_rules:
+  - name: "No circular REVERSE_SYNC dependencies"
+    scope: ["REVERSE_SYNC"]
+    rule: "depends_on_previous_sync must not create cycles"
+  
+  - name: "target_files path whitelist enforcement"
+    scope: ["DIRECTIVE_ARTIFACT"]
+    rule: "Each target_file.path must be canonical (no .., ~, /, \\\\)"
+  
+  - name: "CHRONO topological sort"
+    scope: ["DIRECTIVE_ARTIFACT"]
+    rule: "chrono array must be valid topological ordering"

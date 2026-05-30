@@ -1,0 +1,17 @@
+# {{PROJECT_NAME}} - Kullanıcı Kılavuzu
+
+{{PROJECT_DESCRIPTION}}
+
+## 1. Kurulum ve Başlatma
+1. Gerekli bağımlılıkları yükleyin.
+2. Ortam değişkenlerini yapılandırın.
+3. Projeyi başlatın.
+
+## 2. Mimari Genel Bakış
+(Bu bölüm ADDK Blueprint tarafından otomatik veya manuel doldurulur).
+
+## 3. Katkıda Bulunma
+Bu proje ADDK (AI-Driven Development Kernel) mimarisine uygun olarak üretilmiştir. Herhangi bir mimari değişiklik yapmak istediğinizde doğrudan koda müdahale etmek yerine ADDK'ye bir `[RAW_INPUT]` emri gönderin.
+
+## 4. İletişim & Sorun Giderme
+Sistemde bir hata alırsanız lütfen hata kayıtlarını (logs) kontrol edin ve bağımlılıkların güncel olduğundan emin olun.

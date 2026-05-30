@@ -1,0 +1,22 @@
+{
+  "appTitle": "Medulloblastoma Yapay Zeka Laboratuvarı",
+  "dashboardTitle": "Gösterge Paneli",
+  "activeSimulations": "Aktif Otonom Simülasyonlar",
+  "recentDiscoveries": "Son Literatür Keşifleri",
+  "compoundLibrary": "Doğal Bileşik Kütüphanesi",
+  "aiSettings": "Yapay Zeka Ayarları",
+  "simulationPanel": "Simülasyon Paneli",
+  "settingsSaved": "Ayarlar başarıyla kaydedildi.",
+  "saveSettings": "Ayarları Kaydet",
+  "discovery": "Canlı Keşif",
+  "fetchLatest": "En Güncel Makaleleri Çek",
+  "selectSubtype": "Alt Tür Mekanizması Seç",
+  "selectCompound": "Doğal Bileşik Seç",
+  "researchMode": "Canlı Araştırma Modu",
+  "runResearch": "Gerçek Zamanlı Keşfet",
+  "prescription": "Protokol ve Risk Değerlendirmesi",
+  "efficacyScore": "Etkinlik Puanı",
+  "toxicityScore": "Toksisite Puanı",
+  "runSimulation": "Simülasyonu Başlat",
+  "noCompounds": "Bileşik bulunamadı."
+}

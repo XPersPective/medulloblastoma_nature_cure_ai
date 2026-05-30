@@ -1,0 +1,32 @@
+{
+  "template_id": "user-manual-template",
+  "version": "1.0.0",
+  "description": "ADDK projeleri için standart kullanıcı kılavuzu (User Manual) şablonu. Her yeni projede README yerine veya yanında kullanılmak üzere tasarlanmıştır.",
+  "compatibility": {
+    "min_sdk": "any",
+    "tested_platforms": ["any"]
+  },
+  "parameters": [
+    {
+      "name": "PROJECT_NAME",
+      "type": "string",
+      "default": "ADDK Project",
+      "description": "Projenin adı"
+    },
+    {
+      "name": "PROJECT_DESCRIPTION",
+      "type": "string",
+      "default": "Bu proje ADDK sistemi tarafından otomatik üretilmiştir.",
+      "description": "Projenin kısa açıklaması"
+    }
+  ],
+  "lessons_learned": {
+    "critical_errors": [],
+    "warnings": []
+  },
+  "metrics_summary": {
+    "total_executions": 0,
+    "success_rate": 0.0,
+    "avg_execution_time_ms": 0
+  }
+}

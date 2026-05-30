@@ -1,0 +1,18 @@
+{
+  "blueprint_id": "example-hello-world-bp",
+  "task_summary": "Belirtilen dilde basit bir Hello World uygulaması oluştur ve çalıştırma testi yap.",
+  "target_files": [
+    { "path": "main.{LANGUAGE_EXT}", "action": "CREATE" }
+  ],
+  "chrono": [
+    {
+      "step": 1,
+      "target_file": "main.{LANGUAGE_EXT}",
+      "action": "CREATE",
+      "depends_on": [],
+      "sub_node_origin": null
+    }
+  ],
+  "dependency_graph": null,
+  "estimated_complexity": "LOW"
+}
